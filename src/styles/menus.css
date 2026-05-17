@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+
+#heroAndContent {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Playfair Display', serif;
+
+}
+
+/* Ensure everything on the menu page uses Dancing Script for a handwritten look */
+html, body, .hero-content, .hero-content *, .menu, .menu * {
+    font-family: 'Dancing Script', cursive !important;
+}
+
+
+/* top title link (dinnerMenu) - centered in top bar */
+#dinnerMenu {
+    font-family: 'Dancing Script', cursive;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    text-decoration: none;
+    font-size: 3em;
+    font-weight: bold;
+    color: white;
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 columns */
+    grid-auto-rows: auto;
+    /* content-driven rows */
+    gap: 64px 96px;
+    /* row / column spacing */
+    max-width: 900px;
+    width: min(900px, 96%);
+    /* responsive width */
+    margin: 5em auto 0;
+    /* center horizontally; keep top spacing */
+    /* inherit Dancing Script above */
+    justify-items: start;
+    /* left-align content inside each grid cell */
+}
+
+.menu-item {
+    padding: 8px 0;
+}
+
+.item-name {
+    display: flex;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 5%;
+}
+
+.item-image {
+    width: 300px;
+    height: 250px;
+    border: none
+}
+
+.item-description {
+    display: flex;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    line-height: 1.4;
+}
+
+#contentBar {
+    margin-top: 3em;
+}
+
+#checkout-button {
+    border-radius: 8px;
+    background-color: green;
+    color: white;
+    font-family: 'Playfair Display', serif;
+
+}
+
+.menu-button {
+    color: white;
+    background-color: transparent;
+    border: none;
+    /* remove the malformed 'border: black' that broke layouts */
+    width: 100%;
+    text-align: left;
+    padding: 8px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+}
+
+#cart-button:hover {
+    cursor: pointer;
+}
+
+/* Full-page gradient */
+body {
+    font-family: 'Playfair Display', serif;
+    /* inherit the app-wide background (set in src/index.css) so the hero/menu match the site theme */
+    background: transparent;
+    min-height: 100vh;
+    /* ensures the gradient fills at least the viewport */
+    color: white;
+}
+
+
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    /* show a single full-bleed background image instead of animated columns */
+    /* background-image: url('/images/friedChicken.png'); */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+/* Top bar container (needed for header + cart alignment) */
+#topBar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 60px;
+    width: 100%;
+    margin-top: 2%;
+}
+
+/* Cart button on far right */
+#cart-button {
+    position: absolute;
+    top: 25%;
+    right: 5%;
+    background-color: transparent;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Make icon white */
+#cart-button svg {
+    stroke: white;
+}
+
+/* Cart count */
+#cart-count {
+    color: white;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+/* optional site logo if used */
+#siteLogo {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    width: 80px;
+    /* adjust size */
+    height: auto;
+    z-index: 10;
+}
+
+.animated-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* background: linear-gradient(to bottom, black, transparent 30%, transparent 70%, black); */
+}
+
+.column {
+    /* columns are decorative for the old animation — hide them when using the full-image background */
+    display: none;
+}
+
+@keyframes scrollUp {
+    0% {
+        background-position: center 0px;
+    }
+
+    100% {
+        background-position: center -500px;
+    }
+}
+
+@keyframes scrollDown {
+    0% {
+        background-position: center 0px;
+    }
+
+    100% {
+        background-position: center 500px;
+    }
+}
+
+/* Make sure html and body fill the full page */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
